@@ -1,0 +1,41 @@
+name: Probe
+on:
+  push:
+    branches: [deb-probe]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [fpm-xz1, fpm-xzT0, fpm-none, dpkg]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51662859222 -R "$GITHUB_REPOSITORY" -n PancakeSlicer-linux-x64 -D dl
+          mkdir root && dpkg-deb -R dl/dist/*.deb root && du -sh root && find root | wc -l
+          curl -fsSL -o fpm.7z https://github.com/electron-userland/electron-builder-binaries/releases/download/fpm@2.1.4/fpm-1.17.0-ruby-3.4.3-linux-amd64.7z
+          mkdir fpm && 7z x -ofpm fpm.7z >/dev/null
+      - name: ${{ matrix.kind }}
+        run: |
+          case ${{ matrix.kind }} in
+            fpm-xz1) export XZ_DEFAULTS=-T1 c=xz ;;
+            fpm-xzT0) export XZ_DEFAULTS=-T0 c=xz ;;
+            fpm-none) export c=none ;;
+            dpkg) time XZ_DEFAULTS=-T0 dpkg-deb --root-owner-group -Zxz -z3 --threads-max=4 -b root x.deb; ls -l x.deb; exit ;;
+          esac
+          fpm=$(find fpm -name fpm -maxdepth 3 -type f | head -1)
+          time "$fpm" -s dir --force -t deb --log debug --deb-compression $c --architecture amd64 --name x --version 1 --package x.deb "root/opt/PancakeSlicer/=/opt/PancakeSlicer" 2>&1 | python3 -uc '
+          import sys,time,re,collections
+          t0=time.time(); last=None; n=collections.Counter(); prev=t0; cost=collections.Counter()
+          for l in sys.stdin:
+              now=time.time(); k=re.sub(r"\{.*|\d+","",re.sub(r"^\S+ ","",l))[:70].strip(); cost[last]+=now-prev; n[k]+=1; prev=now; last=k
+          cost[last]+=time.time()-prev
+          print("total %.0f"%(time.time()-t0))
+          for k,v in cost.most_common(10): print("%.1fs x%d %s"%(v,n[k],k))'
+          ls -l x.deb
