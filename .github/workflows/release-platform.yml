@@ -176,6 +176,6 @@ jobs:
           tag="sha-${GITHUB_SHA::10}-${{ inputs.arch == 'x64' && 'amd64' || inputs.arch }}"
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-          for repo in ghcr.io/zimengxiong/pancakeslicer docker.io/zimengxiong/pancakeslicer; do
+          for repo in ghcr.io/zimengxiong/pancakeslicer-ci-sandbox docker.io/zimengxiong/pancakeslicer-ci-sandbox; do
             docker tag pancakeslicer:ci "$repo:$tag"; docker push "$repo:$tag"
           done

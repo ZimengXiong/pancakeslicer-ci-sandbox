@@ -1,8 +1,6 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
@@ -382,7 +380,7 @@ jobs:
           [ ${#arches[@]} -gt 0 ] || { echo "No Linux target, no images to tag"; exit 0; }
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-          for repo in ghcr.io/zimengxiong/pancakeslicer docker.io/zimengxiong/pancakeslicer; do
+          for repo in ghcr.io/zimengxiong/pancakeslicer-ci-sandbox docker.io/zimengxiong/pancakeslicer-ci-sandbox; do
             images=()
             for arch in "${arches[@]}"; do
               docker buildx imagetools create --tag "$repo:$version-$arch" "$repo:$commit-$arch"
@@ -391,7 +389,7 @@ jobs:
             echo "$repo:$version = ${images[*]}"
             docker buildx imagetools create --tag "$repo:$version" --tag "$repo:latest" "${images[@]}"
           done
-          docker buildx imagetools inspect ghcr.io/zimengxiong/pancakeslicer:$version
+          docker buildx imagetools inspect ghcr.io/zimengxiong/pancakeslicer-ci-sandbox:$version
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
