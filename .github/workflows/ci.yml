@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
     paths-ignore:
       - '**/*.md'
       - 'docs/**'
@@ -36,7 +36,7 @@ jobs:
       web: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.web == 'true' }}
       server: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.server == 'true' }}
       desktop: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.desktop == 'true' }}
-      engine: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.engine == 'true' || steps.filter.outputs.pipeline == 'true' }}
+      engine: ${{ true || steps.filter.outputs.engine == 'true' || steps.filter.outputs.pipeline == 'true' }}
     steps:
       - uses: actions/checkout@v7
         if: github.event_name == 'push'

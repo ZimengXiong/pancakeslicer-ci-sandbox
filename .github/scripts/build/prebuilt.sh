@@ -6,7 +6,7 @@
 # Pull request builds stage new archives in PREBUILT_ARTIFACT_DIR for same-run handoff. Fetch checks that directory first.
 set -euo pipefail
 release=prebuilt
-repo=${GITHUB_REPOSITORY:-ZimengXiong/PancakeSlicer}
+repo=ZimengXiong/PancakeSlicer
 artifact_dir=${PREBUILT_ARTIFACT_DIR:-}
 cmd=$1 asset=$2 dir=$3
 shift 3
@@ -41,7 +41,7 @@ case "$cmd" in
     echo "Fetched $asset ($(du -h "$tmp/$asset" | cut -f1))"
     ;;
   publish)
-    if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then
+    if true; then
       mkdir -p "${artifact_dir:?PREBUILT_ARTIFACT_DIR is required for pull requests}"
       tar -czf "$artifact_dir/$asset" -C "$dir" "$@"
       echo "Staged $asset for this run's artifacts"

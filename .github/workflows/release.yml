@@ -221,7 +221,7 @@ jobs:
           .github/scripts/build/prebuilt.sh publish "${{ steps.keys.outputs.reference }}" desktop/build/reference .
       - name: Upload the new reference for packaging
         id: upload-reference
-        if: github.event_name == 'pull_request' && steps.fetch.outputs.hit == 'false'
+        if: steps.fetch.outputs.hit == 'false'
         uses: actions/upload-artifact@v7
         with:
           name: prebuilt-reference-${{ github.run_attempt }}

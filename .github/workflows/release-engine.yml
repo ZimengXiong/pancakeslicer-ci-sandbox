@@ -154,7 +154,7 @@ jobs:
         run: .github/scripts/build/prebuilt.sh publish "${{ steps.keys.outputs.engine }}" build-native/tool .
       - name: Upload new prebuilts for qualification and packaging
         id: upload-prebuilt
-        if: github.event_name == 'pull_request' && steps.engine.outputs.hit == 'false'
+        if: steps.engine.outputs.hit == 'false'
         uses: actions/upload-artifact@v7
         with:
           name: prebuilt-${{ inputs.target }}-${{ github.run_attempt }}
