@@ -1,0 +1,78 @@
+:where(.orca-parity) .send-body { gap: var(--s-5); }
+:where(.orca-parity) .send-target { display: flex; align-items: center; gap: var(--s-3); min-width: 0; min-height: var(--h-control); }
+:where(.orca-parity) .send-target-name { font: var(--t-title); font-weight: 400; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.orca-parity) .send-target > .combo { flex: 0 1 auto; min-width: 0; max-width: 60%; }
+:where(.orca-parity) .send-target-name { flex: 0 1 auto; min-width: 0; }
+:where(.orca-parity) .send-target-state { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-small); }
+:where(.orca-parity) .send-action { flex: none; min-height: var(--h-compact); font: var(--t-small); }
+:where(.orca-parity) .send-meta { font: var(--t-small); color: var(--ink-3); }
+:where(.orca-parity) .send-file { display: flex; gap: var(--s-4); min-width: 0; margin: 0; font: var(--t-small); color: var(--ink-3); white-space: nowrap; }
+:where(.orca-parity) .send-file > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:where(.orca-parity) .send-file > span:last-child { flex: none; }
+:where(.orca-parity) .send-state { gap: var(--s-4); }
+:where(.orca-parity) .send-state-text { display: grid; gap: var(--s-2); min-width: 0; }
+:where(.orca-parity) .send-state-text h3 { margin: 0; font: var(--t-title); font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
+:where(.orca-parity) .send-state-text h3[data-tone=error] { color: var(--danger); }
+:where(.orca-parity) .send-state-text p { margin: 0; font: var(--t-body); color: var(--ink-2); }
+:where(.orca-parity) .send-state-text p.send-file { font: var(--t-small); color: var(--ink-3); }
+:where(.orca-parity) .send-state-text .send-recovery { color: var(--ink); }
+:where(.orca-parity) .send-meter { display: grid; gap: var(--s-2); }
+:where(.orca-parity) .send-meter .progress { margin-top: 0; }
+:where(.orca-parity) .send-meter > span { justify-self: end; font: var(--t-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+:where(.orca-parity) .send-meter > span:only-child { justify-self: start; }
+@media (max-width: 599px) {
+  :root.orca-parity .modal.send-dialog { top: auto; bottom: 0; height: auto; max-height: 100dvh; border-top: 1px solid var(--line); border-radius: var(--r-3) var(--r-3) 0 0; }
+}
+:where(.orca-parity) .send-section { display: grid; gap: var(--s-3); min-width: 0; }
+:where(.orca-parity) .send-section h3 { margin: 0; font: var(--t-label); color: var(--ink-2); }
+:where(.orca-parity) .send-section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+:where(.orca-parity) .send-section p { margin: 0; }
+:where(.orca-parity) .send-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-1) var(--s-6); }
+:where(.orca-parity) .send-options .modal-check { align-items: center; white-space: nowrap; min-height: var(--h-control); font: var(--t-body); }
+:where(.orca-parity) .send-options .control-check { flex: none; }
+:where(.orca-parity) .send-filaments { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+:where(.orca-parity) .send-filaments > li { display: flex; align-items: center; gap: var(--s-2); min-width: 0; font: var(--t-body); }
+:where(.orca-parity) .send-filament-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.orca-parity) .send-arrow { color: var(--ink-3); }
+:where(.orca-parity) .ams-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 40%, transparent); flex: none; }
+:where(.orca-parity) .send-note { margin: 0; color: var(--ink-2); font: var(--t-small); }
+
+:where(.orca-parity) .connection-editor { display: grid; gap: var(--s-2); }
+:where(.orca-parity) .connection-hint { padding-left: calc(11rem + var(--s-4)); }
+@media (max-width: 599px) { :where(.orca-parity) .connection-hint { padding-left: 0; } }
+:where(.orca-parity) .connection-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-1); }
+:where(.orca-parity) .connection-remove { margin-left: auto; }
+:where(.orca-parity) .found-table { width: 100%; border-collapse: collapse; margin-top: var(--s-2); border-top: 1px solid var(--line); font: var(--t-small); color: var(--ink-2); }
+:where(.orca-parity) .found-table caption { padding: var(--s-3) 0 var(--s-1); text-align: left; caption-side: top; color: var(--ink-3); font: var(--t-small); font-weight: 600; }
+:where(.orca-parity) .found-table tr { height: var(--h-control); border-bottom: 1px solid var(--line); }
+:where(.orca-parity) .found-table tr:hover { background: var(--hover); }
+:where(.orca-parity) .found-table :is(th, td) { padding: 0 var(--s-2); white-space: nowrap; vertical-align: middle; }
+:where(.orca-parity) .found-table th { color: var(--ink); font: var(--t-label); text-align: left; }
+:where(.orca-parity) .found-addr { font-variant-numeric: tabular-nums; }
+:where(.orca-parity) .found-kind { color: var(--ink-3); }
+:where(.orca-parity) .found-tags { width: 100%; }
+:where(.orca-parity) .found-tag { display: inline-block; margin-right: var(--s-1); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--sunken); color: var(--ink-3); font: var(--t-small); line-height: 18px; }
+:where(.orca-parity) .found-acts { text-align: right; }
+:where(.orca-parity) .found-acts .btn-ghost { min-height: var(--h-compact); padding: 0 var(--s-3); font: var(--t-small); color: var(--accent-text); }
+@media (hover: hover) { :where(.orca-parity) .found-table tr:not(:hover):not(:focus-within) .found-acts > * { visibility: hidden; } }
+@media (max-width: 599px) { :where(.orca-parity) .found-kind { display: none; } }
+:where(.orca-parity) .printer-live { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; column-gap: var(--s-2); row-gap: var(--s-1); width: calc(100% - 2 * var(--space-section) - var(--rail-lead, 40px) - var(--s-3)); margin: var(--s-1) var(--space-section) 0 calc(var(--space-section) + var(--rail-lead, 40px) + var(--s-3)); padding: var(--s-1) 0; border: 0; background: none; color: var(--ink-3); font: var(--t-small); text-align: left; cursor: pointer; }
+:where(.orca-parity) .printer-live:hover .printer-live-text { text-decoration: underline; }
+:where(.orca-parity) .printer-live-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+:where(.orca-parity) .print-rings { display: inline-flex; flex: none; align-items: center; gap: var(--s-1); }
+:where(.orca-parity) .print-ring { position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--sunken); color: var(--ink); font: var(--t-small); font-size: 10px; line-height: 1; letter-spacing: 0; cursor: pointer; }
+:where(.orca-parity) .print-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+:where(.orca-parity) .print-ring circle { fill: none; stroke-width: 2.5; }
+:where(.orca-parity) .print-ring-track { stroke: var(--line-strong); }
+:where(.orca-parity) .print-ring-done { stroke: var(--success); transition: stroke-dashoffset .4s ease-out; }
+:where(.orca-parity) .print-ring[data-paused] .print-ring-done { stroke: var(--changed); }
+:where(.orca-parity) .print-ring:hover .print-ring-track { stroke: var(--ink-3); }
+:where(.orca-parity) .print-ring-name { position: relative; max-width: 22px; overflow: hidden; white-space: nowrap; }
+:where(.orca-parity) .print-ring-name[data-long] { font-size: 8px; }
+:where(.orca-parity) .print-ring-name[data-longer] { font-size: 7px; }
+:where(.orca-parity) .print-ring-mark { position: absolute; right: -3px; bottom: -3px; min-width: 11px; height: 11px; padding: 0 2px; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); color: var(--ink-2); font-size: 7px; line-height: 11px; text-align: center; }
+@media (max-width: 599px) { :where(.orca-parity) .print-rings, :where(.orca-parity) .printer-live-wide { display: none; } }
+@media (min-width: 600px) { :where(.orca-parity) .printer-live-narrow { display: none; } }
+:where(.orca-parity) .tray-filament { color: var(--ink-2); }
+:where(.orca-parity) .tray-dot { margin-right: var(--s-2); vertical-align: -2px; }

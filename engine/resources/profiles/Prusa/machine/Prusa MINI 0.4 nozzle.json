@@ -1,0 +1,14 @@
+{
+	"type": "machine",
+	"name": "Prusa MINI 0.4 nozzle",
+	"inherits": "fdm_machine_common_mini_standard",
+	"from": "system",
+	"setting_id": "CvweSVwK9Tr9cwJW",
+	"instantiation": "true",
+	"printer_model": "Prusa MINI",
+	"printer_variant": "0.4",
+	"default_print_profile": "0.20mm Smoothest tops @MINI",
+	"nozzle_diameter": [
+		"0.4"
+	]
+}

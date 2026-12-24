@@ -1,0 +1,32 @@
+# Engine build trees (CI configures engine/ into build-native/); engine/.gitignore covers the engine itself
+/build*/
+/.ccache/
+/.cache/
+**/.DS_Store
+__pycache__/
+*.pyc
+/.vscode/
+.idea/
+
+# Planning notes stay local
+docs/superpowers/
+
+# Web demo build
+/web/dist-demo/
+
+# release build outputs
+desktop/build/
+desktop/dist/
+desktop/out/
+
+# Agent tooling and instructions stay local, never committed
+.claude/
+.agents
+.agents/
+.codex/
+.cursor/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+**/CLAUDE.md
+**/AGENTS.md

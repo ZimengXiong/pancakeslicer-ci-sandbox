@@ -1,0 +1,10 @@
+**/node_modules
+/build*/
+/.ccache/
+engine/deps/build*/
+engine/build*/
+desktop/build/
+desktop/dist/
+desktop/out/
+web/dist/
+web/dist-demo/

@@ -1,0 +1,70 @@
+:where(.orca-parity) .vh-panel { position: absolute; z-index: 6; top: 56px; right: var(--s-4); width: clamp(220px, 36%, 360px); max-height: calc(100% - 56px - 104px); display: flex; flex-direction: column; border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--panel); box-shadow: var(--shadow-pop); color: var(--ink); }
+:where(.orca-parity) .canvas-area[data-viewport=preview] .vh-panel { top: var(--pv-top); right: var(--pv-slider); z-index: 46; width: min(360px, calc(100% - var(--pv-legend-w) - var(--pv-slider) - 2 * var(--pv-inset))); max-height: calc(100% - var(--pv-top) - var(--pv-cube)); }
+:where(.orca-parity) .canvas-area[data-viewport=preview]:has(.vh-panel) .notifications > .notification.done { display: none; }
+@media (max-width: 899px) { :where(.orca-parity) .canvas-area[data-viewport=prepare] .vh-panel { top: 8px; right: max(8px, env(safe-area-inset-right)); width: min(320px, calc(100% - 120px)); } }
+@media (max-width: 599px) {
+  :where(.orca-parity) .canvas-area[data-viewport=preview] .vh-panel { left: var(--pv-inset); width: auto; }
+  :where(.orca-parity) .canvas-area[data-viewport=preview]:has(.vh-panel) .preview > .legend { display: none; }
+}
+:where(.orca-parity) .vh-title { margin: 0; padding: var(--s-2); font: var(--t-title); }
+:where(.orca-parity) .vh-close { width: var(--h-compact); min-height: var(--h-compact); padding: 0; display: grid; place-items: center; }
+:where(.orca-parity) .vh-empty { margin: 0; padding: var(--s-3) var(--s-4) var(--s-4); font: var(--t-small); color: var(--ink-3); }
+:where(.orca-parity) .vh-list { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0 var(--s-2) var(--s-2); list-style: none; }
+:where(.orca-parity) .vh-list ul { margin: 0; padding: 0; list-style: none; }
+:where(.orca-parity) .vh-day-name { display: block; padding: var(--s-3) var(--s-3) var(--s-1); font: var(--t-small); font-weight: 600; color: var(--ink-3); }
+:where(.orca-parity) .vh-item { position: relative; }
+:where(.orca-parity) .vh-row { width: 100%; height: 36px; display: flex; align-items: center; gap: var(--s-3); padding: 0 40px 0 var(--s-3); border: 0; border-radius: var(--r-1); background: none; color: var(--ink-2); text-align: left; font: var(--t-body); font-variant-numeric: tabular-nums; cursor: pointer; }
+:where(.orca-parity) .vh-item:hover .vh-row { background: var(--surface); }
+:where(.orca-parity) .vh-row[aria-selected=true] { background: var(--selection-fill); }
+:where(.orca-parity) .vh-row:is([aria-selected=true], [data-current]) { color: var(--ink); }
+:where(.orca-parity) .vh-row[aria-busy=true] { opacity: .7; cursor: progress; }
+:where(.orca-parity) .vh-time { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.orca-parity) .vh-print { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink-3); white-space: nowrap; }
+:where(.orca-parity) .vh-sliced { flex: none; color: var(--accent-text); }
+:where(.orca-parity) .vh-send { display: inline-flex; align-items: center; gap: 2px; color: var(--ink-3); white-space: nowrap; }
+:where(.orca-parity) .vh-send-count { font: var(--t-small); }
+:where(.orca-parity) .vh-send-mark { flex: none; }
+:where(.orca-parity) .vh-send-bad { color: var(--danger); opacity: .85; }
+:where(.orca-parity) .vh-card-sends { margin: var(--s-4); }
+:where(.orca-parity) .vh-card-sends h3 { margin: 0 0 var(--s-2); font: var(--t-small); font-weight: 400; color: var(--ink-3); }
+:where(.orca-parity) .vh-card-sends ul { margin: 0; padding: 0; list-style: none; display: grid; row-gap: var(--s-2); }
+:where(.orca-parity) .vh-card-sends li { display: flex; align-items: center; gap: var(--s-3); min-width: 0; color: var(--ink); }
+:where(.orca-parity) .vh-card-sends li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.orca-parity) .vh-info { position: absolute; top: 50%; right: var(--s-1); translate: 0 -50%; width: 28px; height: 28px; min-height: 0; padding: 0; display: grid; place-items: center; color: var(--ink-3); opacity: .45; }
+:where(.orca-parity) :is(.vh-item:hover, .vh-item:has([aria-selected=true])) .vh-info, :where(.orca-parity) .vh-info:is(:focus-visible, [data-state=open]) { opacity: 1; }
+:where(.orca-parity) .vh-info[data-state=open] { color: var(--ink); }
+@media (pointer: coarse) {
+  :where(.orca-parity) .vh-row { height: 44px; padding-right: 48px; }
+  :where(.orca-parity) .vh-info { width: 44px; height: 44px; right: 0; opacity: 1; }
+}
+:where(.orca-parity) .vh-card { z-index: 1000; width: min(304px, calc(100vw - 16px)); max-height: var(--radix-popover-content-available-height, 70dvh); overflow: auto; padding: 0; background: var(--raised); color: var(--text); border: 1px solid var(--border-control); border-radius: var(--r-2); box-shadow: var(--shadow-pop); font: var(--t-small); font-variant-numeric: tabular-nums; }
+:where(.orca-parity) .vh-card-head { display: flex; align-items: baseline; gap: var(--s-3); min-width: 0; padding: var(--s-4) var(--s-4) var(--s-3); white-space: nowrap; }
+:where(.orca-parity) .vh-card-time { flex: none; font: var(--t-label); color: var(--ink); }
+:where(.orca-parity) .vh-card-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); }
+:where(.orca-parity) .vh-card-plate { margin: 0 var(--s-4); aspect-ratio: 16 / 10; min-height: 0; overflow: hidden; padding: var(--s-2); border-radius: var(--r-1); background: var(--panel); }
+:where(.orca-parity) .vh-card-plate > .skel-block { width: 100%; height: 100%; }
+:where(.orca-parity) .vh-card-grid .skel-line { flex: 1; max-width: 60%; height: 12px; }
+:where(.orca-parity) .vh-card-plate > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:where(.orca-parity) .vh-card-changes { margin: var(--s-4) var(--s-4) 0; padding: 0; list-style: none; display: grid; justify-content: start; grid-template-columns: fit-content(40%) minmax(0, max-content) auto minmax(0, 1fr); column-gap: var(--s-3); }
+:where(.orca-parity) .vh-card-change { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; min-height: 20px; white-space: nowrap; }
+:where(.orca-parity) .vh-card-change > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:where(.orca-parity) .vh-card-change > .vh-card-name:only-child { grid-column: 1 / -1; }
+:where(.orca-parity) .vh-card-name { color: var(--ink); }
+:where(.orca-parity) :is(.vh-card-was, .vh-card-arrow) { color: var(--ink-3); }
+:where(.orca-parity) .vh-card-change > :last-child:not(.vh-card-name) { color: var(--ink); }
+:where(.orca-parity) .vh-card-grid { margin: var(--s-4) var(--s-4) 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); }
+:where(.orca-parity) .vh-card-grid > div { display: contents; }
+:where(.orca-parity) .vh-card-grid dt { color: var(--ink-3); }
+:where(.orca-parity) .vh-card-grid dd { min-width: 0; margin: 0; display: flex; align-items: center; gap: var(--s-3); color: var(--ink); }
+:where(.orca-parity) .vh-card-grid dd > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.orca-parity) .vh-card-swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
+:where(.orca-parity) .vh-card-stats { margin: var(--s-4); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--s-4); }
+:where(.orca-parity) .vh-card-stats > div { display: flex; flex-direction: column; min-width: 0; }
+:where(.orca-parity) .vh-card-stats dd { margin: 0; font: var(--t-body); color: var(--ink); white-space: nowrap; }
+:where(.orca-parity) .vh-card-stats dt { color: var(--ink-3); }
+:where(.orca-parity) .vh-card-none { margin: var(--s-4); color: var(--ink-3); }
+:where(.orca-parity) .vh-card-foot { display: flex; justify-content: flex-end; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+:where(.orca-parity) .vh-card-restore { min-height: 28px; padding: 0 var(--s-4); font: var(--t-small); }
+:where(.orca-parity) .vh-card-restore:is(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+:where(.orca-parity) .vh-viewing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); }
+:where(.orca-parity) .vh-viewing-name { flex: 1 0 max-content; font: var(--t-label); color: var(--accent-text); white-space: nowrap; }
