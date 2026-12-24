@@ -92,6 +92,17 @@ jobs:
           .github/scripts/build/prebuilt.sh fetch "${{ steps.keys.outputs.engine }}" build-native/tool
           .github/scripts/build/prebuilt.sh fetch "${{ steps.keys.outputs.deps }}" engine/deps/build
           .github/scripts/build/prebuilt.sh fetch "${{ steps.keys.outputs.reference }}" desktop/build/reference
+      - name: Cache Electron and packaging tools
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/electron
+            ~/.cache/electron-builder
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-${{ inputs.target }}-${{ hashFiles('desktop/package-lock.json') }}
       - name: Build web UI and desktop shell dependencies
         run: |
           npm ci --prefix web --no-audit --no-fund
@@ -118,6 +129,8 @@ jobs:
             --tool "build-native/tool/nonplanar_slice_tool${suffix}" --reference desktop/build/reference \
             --engine-source "${{ steps.keys.outputs.source }}" "${image[@]}"
       - name: Package installers
+        env:
+          XZ_DEFAULTS: -T0
         run: |
           cp desktop/icon-1024.png desktop/build/icon.png
           case "${{ inputs.os }}" in
