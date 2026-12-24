@@ -137,7 +137,7 @@ jobs:
             linux)
               cp -a build-native/tool/lib desktop/build/engine-${{ inputs.target }}/lib
               chmod -R a+rX desktop/build/engine-${{ inputs.target }}/lib
-              npm run dist:${{ inputs.target }} --prefix desktop ;;
+              ELECTRON_BUILDER_COMPRESSION_LEVEL=5 npm run dist:${{ inputs.target }} --prefix desktop ;;
             mac)
               sudo sysctl -w kern.maxfiles=524288 kern.maxfilesperproc=262144
               ulimit -n 262144
