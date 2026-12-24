@@ -116,4 +116,4 @@ jobs:
       contents: write
       packages: write
     with:
-      targets: linux-x64
+      targets: mac-arm64 mac-x64 win-x64 linux-x64 linux-arm64
