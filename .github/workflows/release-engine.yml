@@ -41,6 +41,17 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+      - name: Match the original checkout path
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p ~/work/PancakeSlicer
+          ln -s "$GITHUB_WORKSPACE" ~/work/PancakeSlicer/PancakeSlicer
+      - name: Match the original checkout path (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force D:\a\PancakeSlicer | Out-Null
+          New-Item -ItemType Junction -Path D:\a\PancakeSlicer\PancakeSlicer -Target $env:GITHUB_WORKSPACE
       - name: Set up MSVC
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
